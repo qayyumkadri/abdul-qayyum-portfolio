@@ -50,4 +50,3 @@ The preview uses the supplied headshot. To regenerate the WebP assets and social
 - In the highlight reel, Space pauses and the arrow keys change slides. Esc closes the reel, case studies, and résumé viewer.
 
 Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lenis. Adapted from the [Portfolio Series source template](https://github.com/Sushmitadasari/Portfolio_series).
-

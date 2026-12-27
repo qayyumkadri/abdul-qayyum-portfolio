@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  font: 100%/1.6 system-ui, sans-serif;
+  color: #f4f1ec;
+  background: #07070a;
+  --muted: #a7a6ad;
+  --accent: #ff5d75;
+  --line: #2f2f36;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3 { line-height: 1.18; }
+h1 { margin: 0; font-size: clamp(2.15rem, 6vw, 4rem); letter-spacing: -.035em; }
+h2 { margin-top: 0; font-size: 1.5rem; }
+h3 { font-size: 1.1rem; margin: 0; }
+p { max-width: 68ch; }
+ul { padding-inline-start: 1.35rem; }
+li + li { margin-top: .45rem; }
+.bar, main { padding-inline: clamp(1rem, 4vw, 3rem); margin-inline: auto; max-width: 68rem; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.25rem; padding-block: .9rem; font-size: .9rem; }
+.bar a { color: #f4f1ec; }
+body > header { border-bottom: 1px solid var(--line); }
+body > footer { border-top: 1px solid var(--line); }
+main { padding-block: clamp(1.5rem, 5vw, 3rem); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1.25rem; }
+.role { color: #f4f1ec; font-weight: 650; font-size: 1.1rem; }
+.availability, .role-entry > p { color: var(--muted); }
+.portrait { width: clamp(84px, 18vw, 160px); height: auto; border-radius: .75rem; background: radial-gradient(ellipse at center, #611022, #191218); }
+.actions { display: flex; gap: .7rem 1rem; flex-wrap: wrap; align-items: center; }
+.action { background: #f4f1ec; color: #07070a; padding: .45rem .85rem; border-radius: .45rem; font-weight: 700; text-decoration: none; }
+section { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.cards, .metrics { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.card, .metrics > div { border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; background: #121218; }
+.card p { margin-bottom: 0; color: var(--muted); }
+.role-entry + .role-entry { margin-top: 1.5rem; }
+dl > div + div { margin-top: .65rem; }
+.metrics > div + div { margin-top: 0; }
+dt { font-weight: 650; }
+dd { margin: 0; }
+.metrics dd { font-weight: 750; font-size: 1.3rem; color: var(--accent); }
+.skip { position: absolute; inset: 0 auto auto 0; background: #07070a; padding: .5rem; transform: translateY(-110%); }
+.skip:focus { transform: translateY(0); }
+@media (max-width: 480px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .portrait { grid-row: 1; }
+}
