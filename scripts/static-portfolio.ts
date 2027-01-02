@@ -20,6 +20,40 @@ function list(items: string[]) {
   return `<ul>${items.map((item) => `<li>${html(item)}</li>`).join('')}</ul>`;
 }
 
+function architecture(project: Project) {
+  const labels = project.caseStudy.architecture;
+  const width = labels.length > 1 ? Math.min(148, 940 / labels.length - 18) : 148;
+  const gap = labels.length > 1 ? (940 - width) / (labels.length - 1) : 0;
+  const wrap = (label: string) => {
+    const lines: string[] = [];
+    for (const word of label.split(' ')) {
+      const last = lines.length - 1;
+      if (last < 0 || `${lines[last]} ${word}`.length > 17) lines.push(word);
+      else lines[last] += ` ${word}`;
+    }
+    return lines.slice(0, 3);
+  };
+  return `<figure class="architecture" style="--flow-accent:${html(project.palette.accent)}">
+    <svg class="architecture-desktop" viewBox="0 0 1000 250" role="img" aria-labelledby="architecture-title architecture-description">
+      <title id="architecture-title">${html(project.title)} architecture</title>
+      <desc id="architecture-description">${html(labels.join(' flows to '))}</desc>
+      <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="${html(project.palette.accent)}"/></marker></defs>
+      ${labels.slice(0, -1).map((_, index) => {
+        const x = 30 + index * gap;
+        const nextX = 30 + (index + 1) * gap;
+        return `<path d="M ${x + width} 125 H ${nextX - 12}" fill="none" stroke="${html(project.palette.accent)}" stroke-opacity=".8" stroke-width="3" marker-end="url(#arrow)"/>`;
+      }).join('')}
+      ${labels.map((label, index) => {
+        const x = 30 + index * gap;
+        const lines = wrap(label);
+        return `<g><rect x="${x}" y="66" width="${width}" height="118" rx="15" fill="#141722" stroke="${html(project.palette.accent)}" stroke-opacity=".58"/><circle cx="${x + 20}" cy="88" r="5" fill="${html(project.palette.accent)}"/><text x="${x + 16}" y="119" fill="#f4f1ec" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600">${lines.map((line, lineIndex) => `<tspan x="${x + 16}" dy="${lineIndex === 0 ? 0 : 21}">${html(line)}</tspan>`).join('')}</text></g>`;
+      }).join('')}
+    </svg>
+    <ol class="architecture-mobile">${labels.map((label, index) => `<li><span class="architecture-step">${String(index + 1).padStart(2, '0')}</span><span>${html(label)}</span></li>`).join('')}</ol>
+    <figcaption>Generic architecture labels. No client data or internal screenshots.</figcaption>
+  </figure>`;
+}
+
 function metadata(title: string, description: string, canonical: string, origin: string, type = 'website') {
   const image = origin + shareImage;
   return `<title>${html(title)}</title>
@@ -112,17 +146,43 @@ function caseContent(project: Project) {
     <div>
       <p><a href="/profile/#featured">← All case studies</a></p>
       <h1>${html(project.title)}</h1>
-      <p class="role">${html(project.genre)} · ${html(project.year)}</p>
+      <p class="role">${html(project.genre)}${project.year ? ` · ${html(project.year)}` : ''}</p>
       <p>${html(project.logline)}</p>
       <p>By <a href="/profile/">${html(profile.fullName)}</a></p>
     </div>
   </header>
-  ${project.metrics.length ? `<section aria-labelledby="impact">
-    <h2 id="impact">Results</h2>
-    <dl class="metrics">${project.metrics.map((metric) => `<div><dt>${html(metric.label)}</dt><dd>${html(metric.value)}</dd></div>`).join('')}</dl>
+  <section aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <p>${html(project.caseStudy.problem)}</p>
+  </section>
+  <section aria-labelledby="architecture">
+    <h2 id="architecture">Architecture</h2>
+    ${architecture(project)}
+  </section>
+  ${project.caseStudy.decisions.length ? `<section aria-labelledby="decisions">
+    <h2 id="decisions">Key decisions and trade-offs</h2>
+    <div class="cards">${project.caseStudy.decisions.map((decision, index) => `<article class="card"><h3>Decision ${index + 1}</h3><p><strong>Choice</strong> ${html(decision.choice)}</p><p><strong>Trade-off</strong> ${html(decision.tradeoff)}</p></article>`).join('')}</div>
+  </section>` : ''}
+  ${(project.caseStudy.scale || project.metrics.length) ? `<section aria-labelledby="scale">
+    <h2 id="scale">Scale</h2>
+    ${project.caseStudy.scale ? `<p>${html(project.caseStudy.scale)}</p>` : ''}
+    ${project.metrics.length ? `<dl class="metrics">${project.metrics.map((metric) => `<div><dt>${html(metric.label)}</dt><dd>${html(metric.value)}</dd></div>`).join('')}</dl>` : ''}
+  </section>` : ''}
+  <section aria-labelledby="impact">
+    <h2 id="impact">Outcome</h2>
+    <p>${html(project.caseStudy.outcome)}</p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">My role</h2>
+    <p>${html(project.caseStudy.role)}</p>
+  </section>
+  ${project.video ? `<section aria-labelledby="video">
+    <h2 id="video">Project walkthrough</h2>
+    <video controls playsinline preload="none" poster="${html(project.video.poster)}"><source src="${html(project.video.src)}" type="video/mp4"><track kind="captions" src="${html(project.video.captions)}" srclang="en" label="English" default></video>
+    <details><summary>Read the video transcript</summary><p>${html(project.video.transcript)}</p></details>
   </section>` : ''}
   <section aria-labelledby="contribution">
-    <h2 id="contribution">My contribution</h2>
+    <h2 id="contribution">Implementation</h2>
     ${list(project.build)}
   </section>
   <section aria-labelledby="features">

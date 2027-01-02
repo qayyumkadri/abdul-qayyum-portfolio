@@ -4,6 +4,7 @@ import { projects, type Project } from '../data/portfolio';
 import { useScrollLock } from '../hooks/smoothScroll';
 import { EASE, Magnetic } from './fx';
 import { ProjectArt } from './Poster';
+import ArchitectureDiagram from './ArchitectureDiagram';
 
 const block = {
   hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
@@ -82,8 +83,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
 
           <motion.div className="px-5 pb-12 sm:px-10" initial="hidden" animate="show" transition={{ staggerChildren: 0.08, delayChildren: 0.25 }}>
             <motion.div variants={block} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-mist">
-              <span className="font-semibold text-[#46e3a8]">{project.year}</span>
-              <span className="h-1 w-1 rounded-full bg-smoke" />
+              {project.year && <><span className="font-semibold text-[#46e3a8]">{project.year}</span><span className="h-1 w-1 rounded-full bg-smoke" /></>}
               <span>{project.genre}</span>
             </motion.div>
 
@@ -107,31 +107,68 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               </motion.div>
             )}
 
-            {project.metrics.length > 0 && (
+            <motion.section variants={block} className="mt-12">
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">The problem</h3>
+              <p className="max-w-3xl text-[15px] leading-relaxed text-bone/85">{project.caseStudy.problem}</p>
+            </motion.section>
+
+            <motion.section variants={block} className="mt-12">
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Architecture</h3>
+              <ArchitectureDiagram project={project} />
+              <p className="mt-3 text-xs leading-relaxed text-mist">Architecture shown with generic component labels. No client data or internal screenshots.</p>
+            </motion.section>
+
+            {project.caseStudy.decisions.length > 0 && (
               <motion.section variants={block} className="mt-12">
-                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Result / Impact</h3>
-                <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3 lg:grid-cols-5">
-                  {project.metrics.map((m, i) => (
-                    <motion.div
-                      key={m.label}
-                      className="bg-ink p-4 sm:p-5"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.5 + i * 0.07, duration: 0.5, ease: EASE }}
-                    >
-                      <p className="font-display text-4xl leading-none text-bone sm:text-5xl" style={{ color: i === 0 ? project.palette.accent : undefined }}>
-                        {m.value}
-                      </p>
-                      <p className="mt-2 text-xs leading-snug text-mist">{m.label}</p>
-                    </motion.div>
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Key decisions and trade-offs</h3>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {project.caseStudy.decisions.map((decision, i) => (
+                    <article key={decision.choice} className="rounded-xl border border-white/10 bg-white/[0.025] p-5">
+                      <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-mist">Decision {i + 1}</p>
+                      <h4 className="text-base font-semibold leading-snug text-bone">{decision.choice}</h4>
+                      <p className="mt-3 text-sm leading-relaxed text-mist"><span className="font-semibold text-bone/80">Trade-off</span> {decision.tradeoff}</p>
+                    </article>
                   ))}
                 </div>
               </motion.section>
             )}
 
+            {(project.caseStudy.scale || project.metrics.length > 0 || project.caseStudy.outcome) && (
+              <motion.section variants={block} className="mt-12 grid gap-8 lg:grid-cols-2">
+                {project.caseStudy.scale && <div>
+                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Scale</h3>
+                  <p className="text-[15px] leading-relaxed text-bone/85">{project.caseStudy.scale}</p>
+                </div>}
+                <div>
+                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Outcome</h3>
+                  <p className="text-[15px] leading-relaxed text-bone/85">{project.caseStudy.outcome}</p>
+                </div>
+              </motion.section>
+            )}
+
+            <motion.section variants={block} className="mt-12">
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">My role</h3>
+              <p className="max-w-3xl text-[15px] leading-relaxed text-bone/85">{project.caseStudy.role}</p>
+            </motion.section>
+
+            {project.video && (
+              <motion.section variants={block} className="mt-12">
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Project walkthrough</h3>
+                <video controls playsInline preload="none" poster={project.video.poster} className="aspect-video w-full rounded-xl bg-black">
+                  <source src={project.video.src} type="video/mp4" />
+                  <track kind="captions" src={project.video.captions} srcLang="en" label="English" default />
+                  Your browser does not support embedded video.
+                </video>
+                <details className="mt-4 rounded-lg border border-white/10 p-4 text-sm text-mist">
+                  <summary className="cursor-pointer font-semibold text-bone">Read the video transcript</summary>
+                  <p className="mt-3 whitespace-pre-line leading-relaxed">{project.video.transcript}</p>
+                </details>
+              </motion.section>
+            )}
+
             <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
               <motion.section variants={block}>
-                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">My Contribution</h3>
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Implementation</h3>
                 <ul className="space-y-4">
                   {project.build.map((b) => (
                     <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-bone/85">

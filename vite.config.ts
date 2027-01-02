@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { staticPortfolio } from './scripts/static-portfolio';
 
 export default defineConfig(({ mode }) => {
-  const { PORTFOLIO_SITE_URL = 'https://www.kreativetechhub.com' } = loadEnv(mode, '.', 'PORTFOLIO_');
+  const { PORTFOLIO_SITE_URL = 'https://abdul-qayyum-portfolio.qayyumkadri78.workers.dev' } = loadEnv(mode, '.', 'PORTFOLIO_');
 
   return {
     plugins: [react(), tailwindcss(), staticPortfolio(PORTFOLIO_SITE_URL)],

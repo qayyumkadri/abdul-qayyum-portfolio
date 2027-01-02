@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.800
+Procurement Intelligence System.
+
+00:00:05.800 --> 00:00:16.500
+Procurement teams need to investigate purchase order anomalies, ask questions about the data, and coordinate what happens next. Moving between reports and follow-up channels can make that work harder to track.
+
+00:00:16.500 --> 00:00:32.100
+I built a Microsoft Fabric solution that brings those steps into one workflow. A control file selects the purchase order data to ingest. A master pipeline coordinates the child pipelines, and notebooks transform the data through Bronze, Silver, and Gold layers for reporting.
+
+00:00:32.100 --> 00:00:45.300
+The report is connected to a Fabric data agent and an AI chatbot, so users can ask questions about procurement data in context.
+
+00:00:45.300 --> 00:00:59.300
+A Fabric app brings the report, chatbot, writeback, and alerts together. Teams can investigate an anomaly and record a follow-up action in that same app.
+
+00:00:59.300 --> 00:01:10.000
+I designed and built the solution across ingestion, transformation, reporting, the data agent, the app, and stakeholder enablement. It gives procurement teams a connected way to move from a question to an action. Time savings and financial impact have not yet been measured.

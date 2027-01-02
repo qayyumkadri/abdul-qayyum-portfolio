@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.500
+A pipeline can fail quietly. The dashboard may still open, while the data behind it has stopped moving.
+
+00:00:08.500 --> 00:00:20.000
+In one production incident, a user noticed that a notebook had not refreshed. The pipeline had been inactive for more than two weeks, and no alert had reached the data engineer.
+
+00:00:20.000 --> 00:00:33.500
+Pipeline Control Tower was built to catch that gap. A scheduled Fabric notebook collects pipeline run history and monitoring details, then stores them in a lakehouse.
+
+00:00:33.500 --> 00:00:47.000
+A Direct Lake report brings pipeline health, failures, schedule risk, downstream impact, and recovery context into one view. It monitors more than twenty production pipelines, with new pipelines configured through a simple CSV row.
+
+00:00:47.000 --> 00:00:59.000
+Email notifications are sent when something is off or a run fails. Routine successful runs stay quiet, so the data engineer can focus on exceptions and respond before stale data surprises a user.

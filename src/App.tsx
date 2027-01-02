@@ -100,8 +100,8 @@ function Series() {
       <CustomCursor />
       <audio
         ref={soundtrackRef}
-        src="/assets/documentary-audio.mp3"
-        preload="none"
+        src="/assets/Documentary_audio.mp3"
+        preload="auto"
         loop
         onPlay={() => setSoundOn(true)}
         onPause={() => setSoundOn(false)}

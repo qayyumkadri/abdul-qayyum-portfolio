@@ -90,6 +90,15 @@ export type Project = {
   build: string[];
   features: string[];
   metrics: Metric[];
+  caseStudy: {
+    problem: string;
+    architecture: string[];
+    decisions: { choice: string; tradeoff: string }[];
+    scale?: string;
+    outcome: string;
+    role: string;
+  };
+  video?: { src: string; poster: string; captions: string; transcript: string };
   github?: string;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
@@ -100,13 +109,13 @@ export const projects: Project[] = [
     id: 'procurement-intelligence',
     title: 'Procurement Intelligence System',
     year: '2026 – Present',
-    genre: 'Agfa-Gevaert Group • AI-Assisted Procurement Analytics',
-    logline: 'A Microsoft Fabric solution that uses SAP purchase order data to help procurement teams investigate anomalies, answer questions, and act from one app.',
-    stack: ['SAP Purchase Orders', 'Microsoft Fabric', 'Fabric Pipelines', 'Notebooks', 'Claude', 'Power BI Authoring MCP', 'Power BI', 'DAX', 'Fabric Data Agent', 'Fabric App'],
+    genre: 'AI-Assisted Procurement Analytics',
+    logline: 'A Microsoft Fabric solution that helps procurement teams investigate purchase order anomalies, ask questions, and take follow-up actions in one app.',
+    stack: ['Purchase Order Data', 'Microsoft Fabric', 'Fabric Pipelines', 'Notebooks', 'Claude', 'Power BI Authoring MCP', 'Power BI', 'DAX', 'Fabric Data Agent', 'Fabric App'],
     build: [
-      'Ingested selected SAP purchase order data into Bronze. Used a CSV control file to determine what to ingest, with a master pipeline orchestrating the child pipelines.',
+      'Ingested selected purchase order data into Bronze. Used a CSV control file to determine what to ingest, with a master pipeline orchestrating the child pipelines.',
       'Used Fabric notebooks to transform the selected records through Silver and Gold and prepare the data for procurement reporting.',
-      'Used Claude with the Power BI authoring MCP to explore the data and investigate anomalies. Created reusable Claude skills based on Agfa’s procurement rules to guide the semantic model and DAX measures.',
+      'Used Claude with the Power BI authoring MCP to explore the data and investigate anomalies. Created reusable Claude skills to guide the semantic model and DAX measures.',
       'Built a Fabric data agent and integrated a chatbot for questions about the report. Delivered the report in a Fabric app with writeback for follow-up actions and alerts.',
       'Trained stakeholders to adapt the Fabric app to their needs. Managed access, the deployment pipeline, and version control.',
     ],
@@ -119,6 +128,19 @@ export const projects: Project[] = [
       'Stakeholder training, access management, and governed releases',
     ],
     metrics: [],
+    caseStudy: {
+      problem: 'Procurement teams need to investigate purchase order anomalies, ask questions about the data, and coordinate follow-up actions.',
+      architecture: ['Purchase order data', 'Controlled ingestion', 'Medallion lakehouse', 'Semantic model and data agent', 'Analytics app and actions'],
+      decisions: [],
+      outcome: 'The chatbot, writeback, and alerts bring anomaly investigation and follow-up into one workflow. No measured time savings or financial result was provided.',
+      role: 'Built the Fabric solution, from ingestion and modeling through the app, data agent, and stakeholder enablement.',
+    },
+    video: {
+      src: '/assets/videos/procurement-intelligence-walkthrough.mp4',
+      poster: '/assets/videos/procurement-intelligence-poster.png',
+      captions: '/assets/videos/procurement-intelligence-captions.vtt',
+      transcript: 'Procurement teams need to investigate purchase order anomalies, ask questions about the data, and coordinate what happens next. Moving between reports and follow-up channels can make that work harder to track.\n\nI built a Microsoft Fabric solution that brings those steps into one workflow. A control file selects the purchase order data to ingest. A master pipeline coordinates the child pipelines, and notebooks transform the data through Bronze, Silver, and Gold layers for reporting.\n\nThe report is connected to a Fabric data agent and an AI chatbot, so users can ask questions about procurement data in context. A Fabric app brings the report, chatbot, writeback, and alerts together. Teams can investigate an anomaly and record a follow-up action in that same app.\n\nI designed and built the solution across ingestion, transformation, reporting, the data agent, the app, and stakeholder enablement. It gives procurement teams a connected way to move from a question to an action. Time savings and financial impact have not yet been measured.',
+    },
     palette: violet,
     motif: 'flow',
   },
@@ -126,7 +148,7 @@ export const projects: Project[] = [
     id: 'fabric-copilot-analytics',
     title: 'GitHub Copilot Usage Analytics',
     year: '2026 – Present',
-    genre: 'Agfa-Gevaert Group • AI Adoption Analytics',
+    genre: 'AI Adoption Analytics',
     logline: 'Power BI reports and automated weekly emails help department managers track how their teams adopt GitHub Copilot.',
     stack: ['GitHub Copilot API', 'PySpark', 'Microsoft Fabric', 'OneLake', 'Lakehouse', 'Delta Lake', 'Direct Lake', 'Power BI', 'Power Automate', 'Excel'],
     build: [
@@ -141,28 +163,43 @@ export const projects: Project[] = [
       'Weekly manager emails with the Power BI report and an Excel attachment',
     ],
     metrics: [],
+    caseStudy: {
+      problem: 'Department managers need a regular view of how their teams use GitHub Copilot.',
+      architecture: ['Usage API', 'PySpark collection', 'Lakehouse Delta tables', 'Direct Lake report', 'Weekly manager delivery'],
+      decisions: [],
+      scale: 'Reports include organization and enterprise views, with monthly and quarterly usage.',
+      outcome: 'Managers receive an automated weekly email with the report and an Excel attachment. Adoption impact has not been quantified in the project notes.',
+      role: 'Built the usage collection, reporting, and scheduled manager delivery workflow.',
+    },
     palette: crimson,
     motif: 'flow',
   },
   {
     id: 'sap-shipping-analytics',
-    title: 'SAP Shipping Analytics',
+    title: 'Shipping Delivery Analytics',
     year: '2026 – Present',
-    genre: 'Agfa-Gevaert Group • BEx to Power BI',
-    logline: 'A migration from SAP BEx to Power BI that carries over SAP business rules and shows whether shipments are on track or delayed.',
-    stack: ['SAP BEx', 'SAP BAPIs', 'Microsoft Fabric', 'Dataflow Gen2', 'Power BI'],
+    genre: 'Legacy Reporting to Power BI',
+    logline: 'A legacy Excel-based shipping report moves to Fabric and Power BI while preserving delivery logic and validating the reported numbers.',
+    stack: ['ERP Data Interfaces', 'Microsoft Fabric', 'Dataflow Gen2', 'Star Schema', 'Power BI'],
     build: [
-      'Evaluated raw SAP tables and SAP BAPIs as source options. Chose BAPIs and organized the shipping data in a Fabric medallion architecture.',
+      'Compared raw ERP tables with governed ERP data interfaces. Chose the interfaces and organized the shipping data in a Fabric medallion architecture.',
       'Used Dataflow Gen2 to clean the data and standardize column names. Built a star schema for the Power BI model.',
       'Carried over the SAP business rules used to assess delivery timing so Power BI could show whether each shipment was on track or delayed.',
     ],
     features: [
-      'SAP BAPI data integration',
+      'Governed ERP data integration',
       'Medallion architecture in Microsoft Fabric',
       'Star schema for shipping analytics',
       'On-track or delayed shipment status',
     ],
     metrics: [],
+    caseStudy: {
+      problem: 'A legacy Excel-based shipping report was due to retire. The replacement needed to preserve its delivery logic and match its reported numbers.',
+      architecture: ['Shipping records', 'Governed ERP interfaces', 'Medallion processing', 'Star schema', 'Power BI delivery reporting'],
+      decisions: [],
+      outcome: 'The replacement report matched the legacy report’s numbers and carries its delivery logic forward. The report scale and measured time savings were not provided.',
+      role: 'Worked on source selection, Fabric processing, data cleanup, dimensional modeling, and delivery status reporting.',
+    },
     palette: jade,
     motif: 'shield',
   },
@@ -170,7 +207,7 @@ export const projects: Project[] = [
     id: 'enterprise-finance-bi',
     title: 'Enterprise Finance Analytics',
     year: '2022 – 2026',
-    genre: 'Teradata Finance • FP&A Reporting',
+    genre: 'Enterprise FP&A Reporting',
     logline: 'Power BI dashboards and semantic models for finance leaders to track performance, spending, and forecasts.',
     stack: ['Power BI', 'DAX', 'SQL', 'Power Query', 'Star and snowflake schemas', 'RLS / OLS'],
     build: [
@@ -185,8 +222,72 @@ export const projects: Project[] = [
       { value: '40%', label: 'lower report load time' },
       { value: '35%', label: 'faster data refreshes' },
     ],
+    caseStudy: {
+      problem: 'Finance leaders need consistent views of performance, spending, and forecasts across large reporting datasets.',
+      architecture: ['Finance data sources', 'SQL and Power Query', 'Star and snowflake models', 'Governed Power BI', 'Finance decisions'],
+      decisions: [],
+      scale: '20+ dashboards and semantic models with 40M+ records.',
+      outcome: 'Report load time fell 40%, refreshes improved 35%, and spend and margin dashboards identified $10–15 million in annual cost-saving opportunities.',
+      role: 'Designed semantic models and DAX measures, tuned queries and reports, implemented access controls, and validated releases with finance stakeholders.',
+    },
     palette: ocean,
     motif: 'tenants',
+  },
+  {
+    id: 'pipeline-control-tower',
+    title: 'Pipeline Control Tower',
+    year: '',
+    genre: 'Microsoft Fabric Observability',
+    logline: 'A Fabric monitoring workflow watches 20+ production pipelines and emails the data engineer when a run fails or something is off.',
+    stack: ['Microsoft Fabric APIs', 'Power BI APIs', 'Scheduled Notebook', 'Lakehouse', 'Direct Lake', 'Power BI', 'Outlook'],
+    build: [
+      'A scheduled notebook collects pipeline run history, schedules, failed steps, and downstream links through Fabric and Power BI APIs, then stores the results in a Lakehouse.',
+      'A five-page Direct Lake Power BI report presents health, failures, SLA status, business impact, and recovery.',
+      'Outlook sends an email when a pipeline fails or monitoring finds an issue.',
+      'A CSV configuration lets the team add a monitored pipeline with one row.',
+    ],
+    features: ['20+ production pipelines monitored', 'Failure and missed-run visibility', 'Downstream impact and recovery context', 'Exception-only Outlook email notifications', 'CSV-based pipeline onboarding'],
+    metrics: [],
+    caseStudy: {
+      problem: 'A user reported that a notebook had not refreshed. Reviewing the data revealed a production pipeline had not run for more than two weeks, with no alert to surface the issue.',
+      architecture: ['Fabric and Power BI APIs', 'Scheduled notebook collector', 'Lakehouse run history', 'Five-page Direct Lake report', 'Exception-only Outlook alerts'],
+      decisions: [
+        { choice: 'Build a small custom collector around existing Fabric and Power BI APIs.', tradeoff: 'This avoided adding monitoring infrastructure. The team owns the collector and its maintenance.' },
+      { choice: 'Use Outlook email for alerts.', tradeoff: 'The available notification route is email, so the data engineer receives alerts there.' },
+      ],
+      scale: '20+ production pipelines monitored. A new pipeline is added with one CSV row.',
+      outcome: 'Email alerts surface failures and other issues without sending routine success messages. The report adds SLA risk, downstream impact, and recovery context. Time savings have not been measured.',
+      role: 'Designed and built the collector, Lakehouse flow, Direct Lake reporting, and notification workflow with AI assistance.',
+    },
+    palette: amber,
+    motif: 'flow',
+  },
+  {
+    id: 'table-finder',
+    title: 'Table Finder',
+    year: '',
+    genre: 'Microsoft Fabric Data Discovery',
+    logline: 'A Fabric app helps teams check across workspaces and lakehouses for an existing table before requesting access or asking IT to load it.',
+    stack: ['Microsoft Fabric', 'Fabric App', 'Fabric Notebook', 'Workspaces', 'Lakehouses', 'IT access request email'],
+    build: [
+      'A notebook collects table names from multiple Fabric workspaces and lakehouses. The app shows users where a matching table already exists.',
+      'The inventory notebook refreshes daily. When a table is found, the app shows its location and notifies the data engineer, who manually grants access. When no copy is found, the app routes the request to IT by email and notifies the data engineer.',
+    ],
+    features: ['Search across multiple lakehouses and workspaces', 'Daily inventory refresh', 'Notify the data engineer of requests', 'Data engineer grants access manually', 'Route missing-table requests to IT by email'],
+    metrics: [],
+    caseStudy: {
+      problem: 'When a team requests a table or access, someone has to search multiple workspaces and lakehouses to see whether the data is already available.',
+      architecture: ['Team request', 'Fabric app', 'Notebook-built inventory', 'Existing data location', 'Access route or IT email'],
+      decisions: [
+        { choice: 'Refresh a shared table inventory once a day with a notebook.', tradeoff: 'A single inventory makes discovery easier across workspaces, while newly loaded tables may take until the next refresh to appear.' },
+        { choice: 'Keep access approval manual with the data engineer.', tradeoff: 'The app finds the location and routes the request, while the engineer remains responsible for granting access.' },
+      ],
+      scale: 'Daily inventory refresh across multiple workspaces and lakehouses. Exact counts were not provided.',
+      outcome: 'The app notifies the data engineer when a table request arrives. If the table exists, its location is shown and access is granted manually. If it is absent, the request goes to IT. The time saved has not been measured.',
+      role: 'As the sole data engineer and owner of the innovation, identified the search bottleneck and designed and built the notebook-backed Fabric app.',
+    },
+    palette: jade,
+    motif: 'shield',
   },
 ];
 
@@ -201,10 +302,10 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   { id: 'automation', laurel: 'Recognition', title: 'Reporting Automation', org: 'Power Automate', detail: 'Recognized for automating reporting enablement using Power Automate.' },
-  { id: 'cost-saving-opportunities', laurel: 'Executive Analytics', title: '$10–15M', org: 'Teradata Finance', detail: 'Annual cost-saving opportunities identified through executive spend and margin dashboards.' },
-  { id: 'reporting-accuracy', laurel: 'Data Quality', title: '99% Accuracy', org: 'Teradata Finance', detail: 'Achieved 99% reporting accuracy through validation and governance.' },
-  { id: 'report-speed', laurel: 'Performance', title: '40% Lower Load Time', org: 'Teradata Finance', detail: 'Reduced report load time by optimizing DAX, reports, and semantic models.' },
-  { id: 'adoption', laurel: 'Enablement', title: '30+ Users Trained', org: 'Teradata Finance', detail: 'Training and stakeholder collaboration reduced ad hoc reporting requests by 25%.' },
+  { id: 'cost-saving-opportunities', laurel: 'Executive Analytics', title: '$10–15M', org: 'Enterprise finance', detail: 'Annual cost-saving opportunities identified through executive spend and margin dashboards.' },
+  { id: 'reporting-accuracy', laurel: 'Data Quality', title: '99% Accuracy', org: 'Enterprise finance', detail: 'Achieved 99% reporting accuracy through validation and governance.' },
+  { id: 'report-speed', laurel: 'Performance', title: '40% Lower Load Time', org: 'Enterprise finance', detail: 'Reduced report load time by optimizing DAX, reports, and semantic models.' },
+  { id: 'adoption', laurel: 'Enablement', title: '30+ Users Trained', org: 'Enterprise finance', detail: 'Training and stakeholder collaboration reduced ad hoc reporting requests by 25%.' },
 ];
 
 export const certifications = [
@@ -307,20 +408,20 @@ export const skillEvidence: Record<string, string[]> = {
   OneLake: ['GitHub Copilot Usage Analytics'],
   Lakehouse: ['GitHub Copilot Usage Analytics'],
   'Delta Lake': ['GitHub Copilot Usage Analytics'],
-  'Fabric Pipelines': ['Procurement Intelligence System', 'Agfa-Gevaert Group'],
-  'Dataflow Gen2': ['SAP Shipping Analytics'],
-  'Medallion Architecture': ['Procurement Intelligence System', 'SAP Shipping Analytics'],
-  'Spark Notebooks': ['Procurement Intelligence System', 'Agfa-Gevaert Group'],
+  'Fabric Pipelines': ['Procurement Intelligence System', 'Pipeline Control Tower'],
+  'Dataflow Gen2': ['Shipping Delivery Analytics'],
+  'Medallion Architecture': ['Procurement Intelligence System', 'Shipping Delivery Analytics'],
+  'Spark Notebooks': ['Procurement Intelligence System', 'Table Finder'],
   'Direct Lake': ['GitHub Copilot Usage Analytics'],
-  SQL: ['Agfa-Gevaert Group', 'Enterprise Finance Analytics'],
+  SQL: ['Procurement Intelligence System', 'Enterprise Finance Analytics'],
   PySpark: ['GitHub Copilot Usage Analytics'],
   'REST APIs': ['GitHub Copilot Usage Analytics'],
-  'SAP BAPIs': ['SAP Shipping Analytics'],
+  'SAP BAPIs': ['Shipping Delivery Analytics'],
   'Power BI Desktop & Service': ['GitHub Copilot Usage Analytics', 'Enterprise Finance Analytics', 'PL-300'],
   'Semantic Models': ['Enterprise Finance Analytics', 'DP-600'],
-  DAX: ['Teradata Finance', 'Capgemini'],
-  'Power Query (M)': ['Teradata Finance', 'Capgemini'],
-  'Star / Snowflake Schemas': ['SAP Shipping Analytics', 'Enterprise Finance Analytics'],
+  DAX: ['Enterprise Finance Analytics', 'Capgemini'],
+  'Power Query (M)': ['Enterprise Finance Analytics', 'Capgemini'],
+  'Star / Snowflake Schemas': ['Shipping Delivery Analytics', 'Enterprise Finance Analytics'],
   'RLS / OLS': ['Enterprise Finance Analytics'],
   'Power Automate': ['GitHub Copilot Usage Analytics', 'Reporting Automation', 'PL-900'],
 };
@@ -366,23 +467,23 @@ export const seasons: Season[] = [
     number: 3,
     title: 'Enterprise Finance',
     period: '2022 – 2026',
-    synopsis: 'Dashboards, semantic models, and governed financial reporting at Teradata Finance.',
+    synopsis: 'Dashboards, semantic models, and governed enterprise financial reporting.',
     episodes: [
       { code: 'S03 E01', title: 'Dashboards for FP&A', description: experience[1].points[0], tags: ['FP&A', 'Power BI'], runtime: experience[1].period, palette: ocean },
-      { code: 'S03 E02', title: 'Modeling for 40M+ Records', description: experience[1].points[1], tags: ['Semantic Models', 'DAX'], runtime: 'Teradata Finance', palette: crimson },
-      { code: 'S03 E03', title: 'Reliable Reporting', description: experience[1].points[5], tags: ['Validation', 'Governance', 'UAT'], runtime: 'Teradata Finance', palette: amber },
+      { code: 'S03 E02', title: 'Modeling for 40M+ Records', description: experience[1].points[1], tags: ['Semantic Models', 'DAX'], runtime: 'Enterprise finance', palette: crimson },
+      { code: 'S03 E03', title: 'Reliable Reporting', description: experience[1].points[5], tags: ['Validation', 'Governance', 'UAT'], runtime: 'Enterprise finance', palette: amber },
     ],
   },
   {
     number: 4,
     title: 'Building on Fabric',
     period: '2026 – Present',
-    synopsis: 'End-to-end analytics delivery and product ownership at Agfa-Gevaert Group.',
+    synopsis: 'End-to-end analytics delivery and product ownership for a global manufacturer.',
     episodes: [
-      { code: 'S04 E01', title: 'Procurement Intelligence', description: experience[0].points[5], tags: ['SAP', 'Fabric', 'Claude', 'Power BI'], runtime: 'Agfa-Gevaert Group', palette: violet },
+      { code: 'S04 E01', title: 'Procurement Intelligence', description: experience[0].points[5], tags: ['SAP', 'Fabric', 'Claude', 'Power BI'], runtime: 'Global manufacturing', palette: violet },
       { code: 'S04 E02', title: 'Tracking Copilot Usage', description: experience[0].points[1], tags: ['PySpark', 'Fabric', 'Power BI', 'Power Automate'], runtime: experience[0].period, palette: crimson },
-      { code: 'S04 E03', title: 'From SAP BEx to Power BI', description: experience[0].points[3], tags: ['SAP BAPIs', 'Dataflow Gen2', 'Power BI'], runtime: 'Agfa-Gevaert Group', palette: jade },
-      { code: 'S04 E04', title: 'From Requirements to KPIs', description: experience[0].points[4], tags: ['Product Ownership', 'Stakeholders'], runtime: 'Agfa-Gevaert Group', palette: ocean },
+      { code: 'S04 E03', title: 'From Legacy Shipping Reports to Power BI', description: experience[0].points[3], tags: ['ERP Interfaces', 'Dataflow Gen2', 'Power BI'], runtime: 'Global manufacturing', palette: jade },
+      { code: 'S04 E04', title: 'From Requirements to KPIs', description: experience[0].points[4], tags: ['Product Ownership', 'Stakeholders'], runtime: 'Global manufacturing', palette: ocean },
     ],
   },
   {
@@ -403,7 +504,7 @@ export const topPicks: TopPick[] = [
   { label: 'Model scale', title: '40M+ Records', detail: 'Enterprise finance semantic models', palette: ocean },
   { label: 'Performance', title: '40% Lower Load Time', detail: 'DAX, report, and model tuning', palette: jade },
   { label: 'Reporting', title: '20+ Dashboards', detail: 'FP&A, controllership, and leadership', palette: amber },
-  { label: 'Integration', title: 'SAP Shipping', detail: 'BEx migration for shipment delivery tracking', palette: violet },
+  { label: 'Integration', title: 'Shipping Analytics', detail: 'Legacy report migration for delivery tracking', palette: violet },
   { label: 'Data Quality', title: '99% Accuracy', detail: 'Validation and governance', palette: ocean },
   { label: 'Automation', title: 'Power Automate', detail: 'Recognition for reporting enablement', palette: crimson },
   { label: 'Microsoft Certified', title: 'DP-600', detail: 'Fabric Analytics Engineer', palette: violet },
@@ -416,10 +517,10 @@ export type IntroSlide = { kicker: string; title: string; lines: string[]; chips
 export const introSlides: IntroSlide[] = [
   { kicker: 'The introduction', title: profile.seriesName, lines: [profile.role, 'Data engineering and analytics for finance and operations'] },
   { kicker: 'AI-assisted development', title: 'Conversational Analytics', lines: ['Microsoft Fabric and Power BI MCP support AI-assisted development', 'Fabric data agents and chatbots let users ask questions about data'], chips: ['Fabric MCP', 'Power BI MCP', 'Fabric Data Agents'] },
-  { kicker: 'Agfa-Gevaert Group', title: 'Procurement Intelligence', lines: ['Selective SAP purchase order ingestion and a Fabric medallion architecture', 'Claude-assisted modeling and a Fabric app with data agent, chatbot, writeback, and alerts'], chips: ['SAP', 'Fabric', 'Claude', 'Power BI'] },
+  { kicker: 'Global manufacturing', title: 'Procurement Intelligence', lines: ['Selective purchase order ingestion and a Fabric medallion architecture', 'AI-assisted modeling and a Fabric app with data agent, chatbot, writeback, and alerts'], chips: ['SAP', 'Fabric', 'Claude', 'Power BI'] },
   { kicker: 'AI adoption analytics', title: 'Tracking Copilot Usage', lines: ['Per-user usage tracked by month and quarter in Power BI', 'Weekly emails for department managers with the report and an Excel attachment'], chips: ['PySpark', 'Fabric', 'Power BI', 'Power Automate'] },
   { kicker: 'Enterprise finance', title: '40M+ Records', lines: ['Semantic models built for executive finance reporting', '20+ dashboards delivered and 40% lower report load time'], chips: ['Power BI', 'SQL', 'DAX'] },
-  { kicker: 'Shipping analytics', title: 'From BEx to Power BI', lines: ['Migrated SAP shipping reporting with BAPIs, Dataflow Gen2, and a star schema', 'Carried over SAP rules to flag on-track and delayed shipments'], chips: ['SAP BAPIs', 'Fabric', 'Power BI'] },
+  { kicker: 'Shipping analytics', title: 'From Legacy Report to Power BI', lines: ['Migrated shipping reporting with governed ERP interfaces, Dataflow Gen2, and a star schema', 'Carried over delivery rules to flag on-track and delayed shipments'], chips: ['ERP Interfaces', 'Fabric', 'Power BI'] },
   { kicker: 'Certified', title: 'Microsoft Certified', lines: ['Fabric Analytics Engineer · Power BI Data Analyst · Power Platform Fundamentals'], chips: certifications.map((c) => c.exam) },
   { kicker: 'The next chapter', title: 'Senior Opportunities', lines: [profile.availability] },
 ];

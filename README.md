@@ -12,7 +12,7 @@ A cinematic portfolio for Abdul Qayyum Kadri, AI & Data Solutions Architect. It 
 
 Use the project root as the build root. Select the React (Vite) preset, set the build command to `npm run build`, and set the output directory to `dist`. Use Node.js 22. Cloudflare Pages installs the dependencies before building.
 
-Set `PORTFOLIO_SITE_URL` in the Pages build environment to the final HTTPS origin, for example `https://portfolio.example.com`. This controls canonical URLs, social previews, and the sitemap. Without it, the build uses `https://www.kreativetechhub.com`.
+Set `PORTFOLIO_SITE_URL` in the Pages build environment to the final HTTPS origin. The default is the live portfolio at `https://abdul-qayyum-portfolio.qayyumkadri78.workers.dev`. This controls canonical URLs, social previews, and the sitemap.
 
 For a direct upload, run `npm ci` and `npm run build` locally, then upload the contents of `dist/` to a Pages Direct Upload project. The directory includes the interactive homepage, recruiter profile, case-study pages, assets, and sitemap. The existing `.htaccess` is for Apache hosting and has no effect on Pages.
 
